@@ -53,17 +53,22 @@ export default function Home() {
     return Number.isFinite(payment) ? payment.toFixed(2) : "";
   }, [sellPrice, mortgageBalance, housePrice, interestRate, durationYears]);
 
+  const fieldLabelClass =
+    "text-xl font-semibold tracking-wide text-zinc-100 md:pt-2";
+  const fieldInputClass =
+    "w-full rounded-full border border-[#dce1e8] bg-[#f2f4f6] px-6 py-4 text-xl text-[#2c3a4c] outline-none transition focus:border-[#b9c400] focus:ring-2 focus:ring-[#b9c400]/25";
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 px-6 font-sans dark:bg-black">
-      <main className="w-full max-w-3xl rounded-lg bg-white py-16 dark:bg-black">
-        <h1 className="text-4xl font-bold tracking-tight text-black dark:text-zinc-50">
+    <div className="flex min-h-screen items-center justify-center bg-[#243b56] px-6 py-12 font-sans">
+      <main className="w-full max-w-5xl">
+        <h1 className="text-4xl font-bold tracking-tight text-white">
           Mortgage Calculator
         </h1>
         <form className="mt-10 space-y-6">
-          <div className="flex flex-col gap-2">
+          <div className="grid gap-3 md:grid-cols-[1fr_1.2fr] md:items-center md:gap-8">
             <label
               htmlFor="sellPrice"
-              className="text-base font-medium text-zinc-800 dark:text-zinc-200"
+              className={fieldLabelClass}
             >
               If I sell my house for:
             </label>
@@ -74,14 +79,14 @@ export default function Home() {
               step="1"
               value={sellPrice}
               onChange={(event) => setSellPrice(event.target.value)}
-              className="rounded-md border border-zinc-300 px-3 py-2 text-zinc-900 outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              className={fieldInputClass}
             />
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="grid gap-3 md:grid-cols-[1fr_1.2fr] md:items-center md:gap-8">
             <label
               htmlFor="mortgageBalance"
-              className="text-base font-medium text-zinc-800 dark:text-zinc-200"
+              className={fieldLabelClass}
             >
               And the balance of my mortgage
             </label>
@@ -92,45 +97,47 @@ export default function Home() {
               step="1"
               value={mortgageBalance}
               onChange={(event) => setMortgageBalance(event.target.value)}
-              className="rounded-md border border-zinc-300 px-3 py-2 text-zinc-900 outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              className={fieldInputClass}
             />
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="grid gap-3 md:grid-cols-[1fr_1.2fr] md:items-start md:gap-8">
             <label
               htmlFor="housePrice"
-              className="text-base font-medium text-zinc-800 dark:text-zinc-200"
+              className={fieldLabelClass}
             >
               And the house I want is:
             </label>
-            <input
-              id="housePrice"
-              name="housePrice"
-              type="number"
-              step="1"
-              value={housePrice}
-              onChange={(event) => setHousePrice(event.target.value)}
-              onBlur={() => setHasValidatedHousePrice(true)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  setHasValidatedHousePrice(true);
-                }
-              }}
-              className="rounded-md border border-zinc-300 px-3 py-2 text-zinc-900 outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
-            />
-            {showHousePriceWarning && (
-              <p className="text-sm font-medium text-red-600 dark:text-red-400">
-                Ah here, you wouldnt buy a shoe box in Leitrim for that! Try
-                again
-              </p>
-            )}
+            <div className="space-y-2">
+              <input
+                id="housePrice"
+                name="housePrice"
+                type="number"
+                step="1"
+                value={housePrice}
+                onChange={(event) => setHousePrice(event.target.value)}
+                onBlur={() => setHasValidatedHousePrice(true)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    setHasValidatedHousePrice(true);
+                  }
+                }}
+                className={fieldInputClass}
+              />
+              {showHousePriceWarning && (
+                <p className="text-sm font-medium text-[#f5a2a2]">
+                  Ah here, you wouldnt buy a shoe box in Leitrim for that! Try
+                  again
+                </p>
+              )}
+            </div>
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="grid gap-3 md:grid-cols-[1fr_1.2fr] md:items-center md:gap-8">
             <label
               htmlFor="interestRate"
-              className="text-base font-medium text-zinc-800 dark:text-zinc-200"
+              className={fieldLabelClass}
             >
               And the interest rate is
             </label>
@@ -141,14 +148,14 @@ export default function Home() {
               step="0.01"
               value={interestRate}
               onChange={(event) => setInterestRate(event.target.value)}
-              className="rounded-md border border-zinc-300 px-3 py-2 text-zinc-900 outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              className={fieldInputClass}
             />
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="grid gap-3 md:grid-cols-[1fr_1.2fr] md:items-center md:gap-8">
             <label
               htmlFor="durationYears"
-              className="text-base font-medium text-zinc-800 dark:text-zinc-200"
+              className={fieldLabelClass}
             >
               Duration in years
             </label>
@@ -159,14 +166,15 @@ export default function Home() {
               step="1"
               value={durationYears}
               onChange={(event) => setDurationYears(event.target.value)}
-              className="rounded-md border border-zinc-300 px-3 py-2 text-zinc-900 outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              className={fieldInputClass}
             />
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="grid gap-3 md:grid-cols-[1fr_1.2fr] md:items-center md:gap-8">
             <label
               htmlFor="monthlyRepayment"
-              className="text-base font-medium text-zinc-800 dark:text-zinc-200"
+              className={`${fieldLabelClass} text-[#e7ff2f]`}
+              style={{ color: "#e7ff2f" }}
             >
               The Monthly repayment would be
             </label>
@@ -176,10 +184,14 @@ export default function Home() {
               type="text"
               value={monthlyRepayment}
               readOnly
-              className="cursor-not-allowed rounded-md border border-zinc-300 bg-zinc-100 px-3 py-2 text-zinc-900 outline-none dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
+              className={`${fieldInputClass} cursor-not-allowed border-[#d1de19] bg-[#dbe91a] text-[#1f2f45]`}
+              style={{ backgroundColor: "#dbe91a", borderColor: "#d1de19" }}
             />
           </div>
         </form>
+        <footer className="mt-10 border-t border-white/20 pt-6 text-center text-sm text-zinc-300">
+          (c) AidAll Solutions 2026
+        </footer>
       </main>
     </div>
   );
